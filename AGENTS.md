@@ -50,7 +50,7 @@ Target a single module by prefixing its task path with the included build name (
 ./gradlew :compose:ui-layout:allTests
 ```
 
-`--offline` is useful when dependencies are cached; `--console=plain` avoids ANSI noise. Android builds require an Android SDK (`local.properties` with `sdk.dir`, gitignored). `gradle.properties` sets `-Xmx6g`, parallel execution, build caching, `android.useAndroidX`, and `android.enableJetifier`.
+`--offline` is useful when dependencies are cached; `--console=plain` avoids ANSI noise. Android builds require an Android SDK (`local.properties` with `sdk.dir`, gitignored). Root `gradle.properties` sets `-Xmx6g`, parallel execution, build caching, and `android.useAndroidX`; Gradle properties are not inherited by included builds, so each included build repeats `android.useAndroidX=true` and `kotlin.code.style=official` in its own `gradle.properties` (keep these in sync).
 
 Most tests are in `commonTest`; platform-specific tests live in `jvmTest` or `androidHostTest`. `commonTest`/`jvmTest` tests use `kotlin.test` (plus JUnit on a few JVM tests). `androidHostTest` tests (e.g. `misc/intent`, `misc/ktor-client-connectivity`) use JUnit4 + Robolectric/AndroidX Test (`AndroidJUnit4`), and `compose/constraint-layout` carries upstream Compose/ConstraintLayout tests there that require Android instrumentation dependencies.
 
