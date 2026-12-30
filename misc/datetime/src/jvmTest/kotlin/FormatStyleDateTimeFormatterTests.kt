@@ -1,11 +1,29 @@
 import com.bselzer.ktx.datetime.format.FormatStyle
 import com.bselzer.ktx.datetime.format.FormatStyleDateTimeFormatter
 import kotlin.time.Instant
+import org.junit.After
+import org.junit.Before
 import org.junit.Test
 import java.util.*
 import kotlin.test.assertEquals
 
 class FormatStyleDateTimeFormatterTests {
+    private lateinit var defaultTimeZone: TimeZone
+    private lateinit var defaultLocale: Locale
+
+    @Before
+    fun setup() {
+        defaultTimeZone = TimeZone.getDefault()
+        defaultLocale = Locale.getDefault()
+        Locale.setDefault(Locale.US)
+    }
+
+    @After
+    fun tearDown() {
+        TimeZone.setDefault(defaultTimeZone)
+        Locale.setDefault(defaultLocale)
+    }
+
     @Test
     fun dateTime() {
         val instant = Instant.parse("2022-05-12T11:10:54.298Z")
