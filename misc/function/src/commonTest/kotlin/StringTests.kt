@@ -51,6 +51,50 @@ class StringTests
         assertEquals("", result)
     }
 
+    /** Verifies that leading and trailing underscores become surrounding spaces. */
+    @Test
+    fun leadingAndTrailingUnderscoresToUserFriendly()
+    {
+        // Act
+        val result = "_PHRASE_WITH_UNDERSCORES_".userFriendly()
+
+        // Assert
+        assertEquals(" Phrase With Underscores ", result)
+    }
+
+    /** Verifies that repeated underscores become repeated spaces. */
+    @Test
+    fun repeatedUnderscoresToUserFriendly()
+    {
+        // Act
+        val result = "PHRASE__WITH___UNDERSCORES".userFriendly()
+
+        // Assert
+        assertEquals("Phrase  With   Underscores", result)
+    }
+
+    /** Verifies that leading and trailing spaces are preserved. */
+    @Test
+    fun leadingAndTrailingSpacesToUserFriendly()
+    {
+        // Act
+        val result = "  PHRASE  ".userFriendly()
+
+        // Assert
+        assertEquals("  Phrase  ", result)
+    }
+
+    /** Verifies that repeated spaces are preserved between words. */
+    @Test
+    fun repeatedSpacesToUserFriendly()
+    {
+        // Act
+        val result = "PHRASE   SPLIT   BY   SPACES".userFriendly()
+
+        // Assert
+        assertEquals("Phrase   Split   By   Spaces", result)
+    }
+
     @Test
     fun classToUserFriendly()
     {

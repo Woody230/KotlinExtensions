@@ -15,15 +15,8 @@ fun String.userFriendly(): String
         return ""
     }
 
-    val builder = StringBuilder(name.length)
-
     // Capitalize the first letter of words split by spaces.
-    name.split(" ").forEach { string ->
-        builder.append(string.capitalize()).append(" ")
-    }
-
-    val result = builder.toString()
-    return result.substring(0, result.length - 1)
+    return name.split(" ").joinToString(" ") { string -> string.capitalize() }
 }
 
 /**
