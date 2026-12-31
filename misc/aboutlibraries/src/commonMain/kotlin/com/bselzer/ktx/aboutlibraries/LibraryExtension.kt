@@ -11,7 +11,13 @@ val Library.author: String
 /**
  * Removes duplicates of libraries with the same name, author, and artifact version.
  */
-fun List<Library>.distinct() = distinctBy { library -> library.name.trim() + library.author.trim() + (library.artifactVersion ?: "").trim() }
+fun List<Library>.distinct() = distinctBy { library ->
+    Triple(
+        library.name.trim(),
+        library.author.trim(),
+        (library.artifactVersion ?: "").trim()
+    )
+}
 
 /**
  * Sorts the libraries by their name lexicographically.

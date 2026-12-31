@@ -80,6 +80,20 @@ class LibraryExtensionTests {
         assertEquals(listOf(first), result)
     }
 
+    /** Verifies that distinct keys do not collide when concatenated values match. */
+    @Test
+    fun distinct_WithConcatenationCollision_KeepsBoth() {
+        // Arrange
+        val first = library(name = "ab", developers = listOf(Developer(name = "c", organisationUrl = "c")))
+        val second = library(name = "a", developers = listOf(Developer(name = "bc", organisationUrl = "bc")))
+
+        // Act
+        val result = listOf(first, second).distinct()
+
+        // Assert
+        assertEquals(listOf(first, second), result)
+    }
+
     /** Verifies that libraries are sorted by name case-insensitively. */
     @Test
     fun sorted_SortsNameCaseInsensitively() {
