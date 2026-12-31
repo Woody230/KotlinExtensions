@@ -1,17 +1,27 @@
 package com.bselzer.ktx.compose.ui.layout.alertdialog
 
+import androidx.compose.material.MaterialTheme
+import androidx.compose.material.contentColorFor
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.bselzer.ktx.compose.ui.layout.text.TextPresenter
 import com.bselzer.ktx.compose.ui.layout.textbutton.TextButtonPresenter
+import org.junit.Rule
 import org.junit.runner.RunWith
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 
 @RunWith(AndroidJUnit4::class)
 class AlertDialogPresenterTests {
+    @get:Rule
+    val rule = createComposeRule()
     /** Verifies the default dialog presenter values. */
     @Test
     fun default_HasExpectedValues() {
@@ -78,5 +88,68 @@ class AlertDialogPresenterTests {
         assertEquals(true, DialogState.OPENED.toBoolean())
         assertEquals(false, DialogState.CLOSED.toBoolean())
         assertNull(DialogState.values().firstOrNull { it.name == "INVALID" })
+    }
+
+    /** Verifies that the localized presenter uses theme defaults. */
+    @Test
+    fun localized_UsesThemeDefaults() {
+        // Arrange
+        var localized: AlertDialogPresenter? = null
+        var expectedBackground: Color? = null
+        var expectedContent: Color? = null
+        var expectedShape: Shape? = null
+        var expectedTitleStyle: TextStyle? = null
+        var expectedButtonStyle: TextStyle? = null
+
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                localized = AlertDialogPresenter().localized()
+                expectedBackground = MaterialTheme.colors.surface
+                expectedContent = contentColorFor(MaterialTheme.colors.surface)
+                expectedShape = MaterialTheme.shapes.medium
+                expectedTitleStyle = MaterialTheme.typography.h6
+                expectedButtonStyle = MaterialTheme.typography.button
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        val result = assertNotNull(localized)
+        assertEquals(expectedBackground, result.backgroundColor)
+        assertEquals(expectedContent, result.contentColor)
+        assertEquals(expectedShape, result.shape)
+        assertEquals(FontWeight.Bold, result.title.fontWeight)
+        assertEquals(expectedTitleStyle, result.title.textStyle)
+        assertEquals(FontWeight.SemiBold, result.button.text.fontWeight)
+        assertEquals(expectedButtonStyle, result.button.text.textStyle)
+    }
+
+    /** Verifies that explicit fields are preserved by localization. */
+    @Test
+    fun localized_WithExplicitFields_PreservesOverrides() {
+        // Arrange
+        var localized: AlertDialogPresenter? = null
+
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                localized = AlertDialogPresenter(
+                    title = TextPresenter(fontWeight = FontWeight.Normal, maxLines = 2),
+                    shape = RectangleShape,
+                    backgroundColor = Color.Red,
+                    contentColor = Color.Blue
+                ).localized()
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        val result = assertNotNull(localized)
+        assertEquals(FontWeight.Normal, result.title.fontWeight)
+        assertEquals(2, result.title.maxLines)
+        assertEquals(RectangleShape, result.shape)
+        assertEquals(Color.Red, result.backgroundColor)
+        assertEquals(Color.Blue, result.contentColor)
     }
 }
