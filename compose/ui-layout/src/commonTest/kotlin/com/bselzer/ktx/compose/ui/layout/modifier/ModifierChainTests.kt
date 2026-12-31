@@ -1,10 +1,12 @@
 package com.bselzer.ktx.compose.ui.layout.modifier
 
 import androidx.compose.ui.unit.dp
+import com.bselzer.ktx.compose.ui.layout.modifier.interactable.Clickable
 import com.bselzer.ktx.compose.ui.layout.modifier.interactable.InteractableModifier
 import com.bselzer.ktx.compose.ui.layout.modifier.presentable.PresentableModifier
 import com.bselzer.ktx.compose.ui.layout.modifier.presentable.PreferredHeight
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertNotSame
 import kotlin.test.assertSame
 
@@ -35,6 +37,8 @@ class ModifierChainTests {
         // Assert
         assertNotSame(first, result)
         assertNotSame(second, result)
+        assertEquals(first.modifier.then(second.modifier), result.modifier)
+        assertSame(result, result then PresentableModifier)
     }
 
     /** Verifies that merging a presentable modifier with the default keeps the original. */
@@ -73,5 +77,52 @@ class ModifierChainTests {
 
         // Assert
         assertSame(modifier, result)
+    }
+
+    /** Verifies that chaining three presentable modifiers preserves the modifier order. */
+    @Test
+    fun presentableModifier_ThenThreeModifiers_PreservesOrder() {
+        // Arrange
+        val first = PreferredHeight(1.dp)
+        val second = PreferredHeight(2.dp)
+        val third = PreferredHeight(3.dp)
+
+        // Act
+        val result = (first then second) then third
+
+        // Assert
+        assertEquals(first.modifier.then(second.modifier).then(third.modifier), result.modifier)
+    }
+
+    /** Verifies that chaining two interactable modifiers combines their modifiers. */
+    @Test
+    fun interactableModifier_ThenCustom_CombinesModifiers() {
+        // Arrange
+        val first = Clickable {}
+        val second = Clickable {}
+
+        // Act
+        val result = first then second
+
+        // Assert
+        assertNotSame(first, result)
+        assertNotSame(second, result)
+        assertEquals(first.modifier.then(second.modifier), result.modifier)
+        assertSame(result, result then InteractableModifier)
+    }
+
+    /** Verifies that chaining three interactable modifiers preserves the modifier order. */
+    @Test
+    fun interactableModifier_ThenThreeModifiers_PreservesOrder() {
+        // Arrange
+        val first = Clickable {}
+        val second = Clickable {}
+        val third = Clickable {}
+
+        // Act
+        val result = (first then second) then third
+
+        // Assert
+        assertEquals(first.modifier.then(second.modifier).then(third.modifier), result.modifier)
     }
 }

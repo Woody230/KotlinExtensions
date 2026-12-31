@@ -15,6 +15,7 @@ multiplatformDependencies {
     }
     commonTest {
         implementation(libs.ktx.coroutines.core)
+        implementation(libs.ktx.coroutines.test)
         implementation(libs.ktor.client.mock)
     }
     androidHostTest {
