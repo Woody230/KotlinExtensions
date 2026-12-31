@@ -1,15 +1,23 @@
 package com.bselzer.ktx.compose.ui.layout.progress.indicator
 
+import androidx.compose.material.MaterialTheme
+import androidx.compose.material.ProgressIndicatorDefaults
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Rule
 import org.junit.runner.RunWith
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertNotNull
 
 @RunWith(AndroidJUnit4::class)
 class ProgressIndicatorPresenterTests {
+    @get:Rule
+    val rule = createComposeRule()
+
     /** Verifies that circular indicators merge their explicit fields. */
     @Test
     fun merge_CircularIndicators_MergesFields() {
@@ -56,5 +64,95 @@ class ProgressIndicatorPresenterTests {
         // Assert
         assertIs<LinearIndicatorPresenter>(firstResult)
         assertIs<CircularIndicatorPresenter>(secondResult)
+    }
+
+    /** Verifies that the localized circular indicator uses theme defaults. */
+    @Test
+    fun localized_Circular_UsesThemeDefaults() {
+        // Arrange
+        var localized: CircularIndicatorPresenter? = null
+        var expectedColor: Color? = null
+
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                expectedColor = MaterialTheme.colors.primary
+                localized = CircularIndicatorPresenter().localized()
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        val result = assertNotNull(localized)
+        assertEquals(expectedColor, result.color)
+        assertEquals(ProgressIndicatorDefaults.StrokeWidth, result.strokeWidth)
+    }
+
+    /** Verifies that explicit circular indicator fields are preserved by localization. */
+    @Test
+    fun localized_Circular_WithExplicitFields_PreservesOverrides() {
+        // Arrange
+        var localized: CircularIndicatorPresenter? = null
+
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                localized = CircularIndicatorPresenter(
+                    color = Color.Red,
+                    strokeWidth = 4.dp
+                ).localized()
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        val result = assertNotNull(localized)
+        assertEquals(Color.Red, result.color)
+        assertEquals(4.dp, result.strokeWidth)
+    }
+
+    /** Verifies that the localized linear indicator uses theme defaults. */
+    @Test
+    fun localized_Linear_UsesThemeDefaults() {
+        // Arrange
+        var localized: LinearIndicatorPresenter? = null
+        var expectedColor: Color? = null
+
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                expectedColor = MaterialTheme.colors.primary.copy(
+                    alpha = ProgressIndicatorDefaults.IndicatorBackgroundOpacity
+                )
+                localized = LinearIndicatorPresenter().localized()
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        assertEquals(expectedColor, assertNotNull(localized).color)
+    }
+
+    /** Verifies that explicit linear indicator fields are preserved by localization. */
+    @Test
+    fun localized_Linear_WithExplicitFields_PreservesOverrides() {
+        // Arrange
+        var localized: LinearIndicatorPresenter? = null
+
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                localized = LinearIndicatorPresenter(
+                    color = Color.Red,
+                    backgroundColor = Color.Blue
+                ).localized()
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        val result = assertNotNull(localized)
+        assertEquals(Color.Red, result.color)
+        assertEquals(Color.Blue, result.backgroundColor)
     }
 }
