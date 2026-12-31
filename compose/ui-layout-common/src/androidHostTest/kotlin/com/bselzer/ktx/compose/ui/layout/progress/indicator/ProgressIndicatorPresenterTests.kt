@@ -117,11 +117,13 @@ class ProgressIndicatorPresenterTests {
         // Arrange
         var localized: LinearIndicatorPresenter? = null
         var expectedColor: Color? = null
+        var expectedBackground: Color? = null
 
         // Act
         rule.setContent {
             MaterialTheme {
-                expectedColor = MaterialTheme.colors.primary.copy(
+                expectedColor = MaterialTheme.colors.primary
+                expectedBackground = expectedColor!!.copy(
                     alpha = ProgressIndicatorDefaults.IndicatorBackgroundOpacity
                 )
                 localized = LinearIndicatorPresenter().localized()
@@ -130,7 +132,32 @@ class ProgressIndicatorPresenterTests {
         rule.waitForIdle()
 
         // Assert
-        assertEquals(expectedColor, assertNotNull(localized).color)
+        val result = assertNotNull(localized)
+        assertEquals(expectedColor, result.color)
+        assertEquals(expectedBackground, result.backgroundColor)
+    }
+
+    /** Verifies that a custom color without a background derives the background from the color. */
+    @Test
+    fun localized_Linear_WithCustomColor_DerivesBackground() {
+        // Arrange
+        var localized: LinearIndicatorPresenter? = null
+
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                localized = LinearIndicatorPresenter(color = Color.Red).localized()
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        val result = assertNotNull(localized)
+        assertEquals(Color.Red, result.color)
+        assertEquals(
+            Color.Red.copy(alpha = ProgressIndicatorDefaults.IndicatorBackgroundOpacity),
+            result.backgroundColor
+        )
     }
 
     /** Verifies that explicit linear indicator fields are preserved by localization. */
