@@ -18,5 +18,6 @@ multiplatformDependencies {
     }
     commonTest {
         implementation(projects.intl)
+        implementation(libs.ktx.coroutines.test)
     }
 }

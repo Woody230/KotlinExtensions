@@ -12,4 +12,7 @@ multiplatformDependencies {
     commonMain {
         api(libs.ktx.coroutines.core)
     }
+    commonTest {
+        implementation(libs.ktx.coroutines.test)
+    }
 }

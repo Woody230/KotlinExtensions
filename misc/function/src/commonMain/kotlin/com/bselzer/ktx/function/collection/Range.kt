@@ -6,8 +6,7 @@ package com.bselzer.ktx.function.collection
 infix fun Int.to(to: Int): IntProgression
 {
     val step = if (this > to) -1 else 1
-    val start = if (this > to) this - 1 else this + 1
-    return IntProgression.fromClosedRange(start, to, step)
+    return IntProgression.fromClosedRange(this, to, step)
 }
 
 /**
@@ -16,7 +15,6 @@ infix fun Int.to(to: Int): IntProgression
 infix fun Int.toExclusive(to: Int): IntProgression
 {
     val step = if (this > to) -1 else 1
-    val start = if (this > to) this - 1 else this + 1
     val end = if (this > to) to + 1 else to - 1
-    return IntProgression.fromClosedRange(start, end, step)
+    return IntProgression.fromClosedRange(this, end, step)
 }

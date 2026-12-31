@@ -14,4 +14,7 @@ multiplatformDependencies {
         api(libs.ktx.serialization.core)
         api(projects.intl)
     }
+    commonTest {
+        implementation(libs.ktx.serialization.json)
+    }
 }
