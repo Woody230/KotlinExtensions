@@ -11,6 +11,10 @@ fun String.userFriendly(): String
 {
     // Use lowercase characters and replace underscores with spaces.
     val name = lowercase().replace("_", " ")
+    if (name.isBlank()) {
+        return ""
+    }
+
     val builder = StringBuilder(name.length)
 
     // Capitalize the first letter of words split by spaces.
