@@ -57,4 +57,21 @@ class ModalDrawerProjectorTests {
         rule.onNodeWithText("Section title").assertExists()
         rule.onNodeWithText("Item").assertExists()
     }
+
+    /** Verifies that a drawer with default content renders its body. */
+    @Test
+    fun projection_WithDefaultInteractor_RendersBody() {
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                ModalDrawerProjector().Projection {
+                    Text("Drawer body")
+                }
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        rule.onNodeWithText("Drawer body").assertExists()
+    }
 }
