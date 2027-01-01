@@ -5,8 +5,6 @@ import com.bselzer.gradle.internal.maven.publish.plugin.Licensing
 import com.bselzer.gradle.internal.multiplatform.publish.plugin.multiplatformPublishExtension
 import com.bselzer.gradle.multiplatform.configure.sourceset.multiplatformDependencies
 import libs
-import org.gradle.api.Project
-import org.gradle.api.artifacts.ProjectDependency
 
 plugins {
     alias(libs.plugins.woody230.gradle.internal.multiplatform.android.library)
@@ -37,10 +35,6 @@ multiplatformDependencies {
 kover {
     reports {
         filters {
-            includes {
-                // Keep only this project's classes in reports while retaining coverage from dependent projects.
-                projects.add(project.path)
-            }
             excludes {
                 androidGeneratedClasses()
                 classes(
@@ -55,58 +49,6 @@ kover {
                     "dev.chrisbanes.snapper",
                     "androidx.constraintlayout",
                     "com.bselzer.ktx.constraintlayout"
-                )
-            }
-        }
-    }
-}
-
-project.configureCrossProjectCoverage()
-
-/**
- * Adds dependent in-build projects as Kover dependencies so their tests contribute
- * coverage to this project's reports without including their classes in the report.
- */
-fun Project.configureCrossProjectCoverage() {
-    val root = rootProject
-    val marker = "io.github.woody230.ktx.koverCrossProjectCoverage"
-    val extraProperties = root.extensions.extraProperties
-    if (extraProperties.properties.containsKey(marker)) return
-    extraProperties.set(marker, true)
-
-    gradle.projectsEvaluated {
-        val projects = root.allprojects.filter { candidate ->
-            candidate != root && candidate.plugins.hasPlugin("org.jetbrains.kotlinx.kover")
-        }
-        val paths = projects.map { it.path }.toSet()
-        val dependents = paths.associateWith { mutableSetOf<String>() }
-
-        projects.forEach { consumer ->
-            consumer.configurations.forEach { configuration ->
-                configuration.dependencies
-                    .filterIsInstance<ProjectDependency>()
-                    .map { it.path }
-                    .filter { dependencyPath -> dependencyPath != consumer.path && dependencyPath in paths }
-                    .forEach { dependencyPath ->
-                        dependents.getValue(dependencyPath) += consumer.path
-                    }
-            }
-        }
-
-        projects.forEach { producer ->
-            val affected = mutableSetOf<String>()
-            val queue = ArrayDeque(dependents.getValue(producer.path))
-            while (queue.isNotEmpty()) {
-                val consumer = queue.removeFirst()
-                if (affected.add(consumer)) {
-                    queue.addAll(dependents[consumer].orEmpty())
-                }
-            }
-
-            affected.forEach { consumerPath ->
-                producer.dependencies.add(
-                    "kover",
-                    producer.dependencies.project(consumerPath)
                 )
             }
         }
