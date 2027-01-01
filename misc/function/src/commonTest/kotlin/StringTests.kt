@@ -1,3 +1,6 @@
+import com.bselzer.ktx.function.objects.capitalize
+import com.bselzer.ktx.function.objects.decodeBase64
+import com.bselzer.ktx.function.objects.encodeBase64
 import com.bselzer.ktx.function.objects.userFriendly
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -107,5 +110,27 @@ class StringTests
 
         // Assert
         assertEquals(result, expected)
+    }
+
+    /** Verifies that capitalization converts lowercase and leaves uppercase input unchanged. */
+    @Test
+    fun capitalize_HandlesLowercaseAndUppercase()
+    {
+        // Act / Assert
+        assertEquals("Hello", "hello".capitalize())
+        assertEquals("Hello", "Hello".capitalize())
+    }
+
+    /** Verifies that strings round trip through base64. */
+    @Test
+    fun base64_RoundTrips()
+    {
+        // Act
+        val encoded = "Hello".encodeBase64()
+        val decoded = encoded.decodeBase64()
+
+        // Assert
+        assertEquals("SGVsbG8=", encoded)
+        assertEquals("Hello", decoded)
     }
 }
