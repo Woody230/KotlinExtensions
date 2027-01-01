@@ -4,17 +4,22 @@ import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import com.bselzer.ktx.compose.ui.layout.column.ColumnInteractor
 import com.bselzer.ktx.compose.ui.layout.column.ColumnPresenter
 import com.bselzer.ktx.compose.ui.layout.column.ColumnProjector
+import com.bselzer.ktx.compose.ui.layout.column.spacedColumnProjector
 import com.bselzer.ktx.compose.ui.layout.divider.DividerInteractor
 import com.bselzer.ktx.compose.ui.layout.merge.TriState
 import com.bselzer.ktx.compose.ui.layout.modifier.interactable.Clickable
 import com.bselzer.ktx.compose.ui.layout.row.RowInteractor
 import com.bselzer.ktx.compose.ui.layout.row.RowPresenter
 import com.bselzer.ktx.compose.ui.layout.row.RowProjector
+import com.bselzer.ktx.compose.ui.layout.row.spacedRowProjector
 import org.junit.Rule
 import org.junit.runner.RunWith
 import kotlin.test.Test
@@ -157,5 +162,95 @@ class ColumnRowProjectorTests {
 
         // Assert
         assertEquals(0, rule.onAllNodes(hasClickAction()).fetchSemanticsNodes().size)
+    }
+
+    /** Verifies that the spaced column projector inserts a clickable divider between items. */
+    @Test
+    fun spacedColumnProjector_InsertsDividerBetweenItems() {
+        // Arrange
+        var clicks = 0
+
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                val projector = spacedColumnProjector(
+                    color = Color.Red,
+                    thickness = 4.dp,
+                    interactor = ColumnInteractor(
+                        divider = DividerInteractor(modifier = Clickable { clicks++ })
+                    )
+                )
+                projector.Projection(content = arrayOf({ Text("A") }, { Text("B") }))
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        assertEquals(1, rule.onAllNodes(hasClickAction()).fetchSemanticsNodes().size)
+        rule.onAllNodes(hasClickAction())[0].performClick()
+        rule.waitForIdle()
+        assertEquals(1, clicks)
+    }
+
+    /** Verifies that the spaced column projector supplies a default divider interactor. */
+    @Test
+    fun spacedColumnProjector_WithDefaultInteractor_RendersItems() {
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                val projector = spacedColumnProjector(thickness = 4.dp)
+                projector.Projection(content = arrayOf({ Text("A") }, { Text("B") }))
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        rule.onNodeWithText("A").assertExists()
+        rule.onNodeWithText("B").assertExists()
+    }
+
+    /** Verifies that the spaced row projector inserts a clickable divider between items. */
+    @Test
+    fun spacedRowProjector_InsertsDividerBetweenItems() {
+        // Arrange
+        var clicks = 0
+
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                val projector = spacedRowProjector(
+                    color = Color.Red,
+                    thickness = 4.dp,
+                    interactor = RowInteractor(
+                        divider = DividerInteractor(modifier = Clickable { clicks++ })
+                    )
+                )
+                projector.Projection(content = arrayOf({ Text("A") }, { Text("B") }))
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        assertEquals(1, rule.onAllNodes(hasClickAction()).fetchSemanticsNodes().size)
+        rule.onAllNodes(hasClickAction())[0].performClick()
+        rule.waitForIdle()
+        assertEquals(1, clicks)
+    }
+
+    /** Verifies that the spaced row projector supplies a default divider interactor. */
+    @Test
+    fun spacedRowProjector_WithDefaultInteractor_RendersItems() {
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                val projector = spacedRowProjector(thickness = 4.dp)
+                projector.Projection(content = arrayOf({ Text("A") }, { Text("B") }))
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        rule.onNodeWithText("A").assertExists()
+        rule.onNodeWithText("B").assertExists()
     }
 }
