@@ -47,6 +47,17 @@ jobs:
       - name: Build and test all included builds
         run: ./gradlew buildIncludedBuilds --console=plain --stacktrace
 
+      - name: Generate coverage reports
+        run: ./gradlew koverXmlReportAll koverHtmlReportAll --console=plain --stacktrace
+
+      - name: Upload coverage reports
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-reports
+          if-no-files-found: error
+          path: |
+            **/build/reports/kover/**
+
       - name: Upload test results
         if: failure()
         uses: actions/upload-artifact@v7
