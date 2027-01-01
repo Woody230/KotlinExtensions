@@ -83,4 +83,30 @@ class ByteArrayTests
         // Assert
         assertContentEquals(byteArrayOf(191.toByte(), 163.toByte(), 0, 0), output)
     }
+
+    /** Verifies that byte collections convert to ints and shorts. */
+    @Test
+    fun collectionToIntAndShort()
+    {
+        // Arrange
+        val bytes = listOf(15.toByte(), 0, 0, 0)
+
+        // Act / Assert
+        assertEquals(15, bytes.toInt())
+        assertEquals(15.toShort(), bytes.toShort())
+    }
+
+    /** Verifies that an integer array converts to a little-endian byte array. */
+    @Test
+    fun intArrayToByteArray()
+    {
+        // Act
+        val output = intArrayOf(15, 10203).toByteArray()
+
+        // Assert
+        assertContentEquals(
+            byteArrayOf(15, 0, 0, 0, 219.toByte(), 39, 0, 0),
+            output
+        )
+    }
 }
