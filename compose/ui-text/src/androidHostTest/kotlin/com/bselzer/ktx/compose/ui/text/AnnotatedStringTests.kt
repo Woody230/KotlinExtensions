@@ -3,6 +3,7 @@ package com.bselzer.ktx.compose.ui.text
 import androidx.compose.material.MaterialTheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -103,6 +104,38 @@ class AnnotatedStringTests {
         // Assert
         assertNotNull(result)
         assertEquals("Foo", result?.text)
+    }
+
+    /** Verifies that a hyperlink listener is invoked with the hyperlink. */
+    @Test
+    fun withHyperlink_WithListener_InvokesListener() {
+        // Arrange
+        var result: AnnotatedString? = null
+        var clicked: String? = null
+
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                result = buildAnnotatedString {
+                    withHyperlink(
+                        hypertext = "Foo",
+                        hyperlink = "https://example.com",
+                        listener = HyperlinkListener { clicked = it }
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+
+        val annotation = result
+            ?.getLinkAnnotations(0, result!!.length)
+            ?.single()
+            ?.item as? LinkAnnotation.Url
+        annotation?.linkInteractionListener?.onClick(annotation)
+
+        // Assert
+        assertNotNull(annotation)
+        assertEquals("https://example.com", clicked)
     }
 
     /** Verifies that the hyperlink span style adds an underline. */
