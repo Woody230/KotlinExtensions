@@ -50,4 +50,40 @@ class ProgressIndicatorProjectorTests {
         // Assert
         rule.onNodeWithTag("indicator").assertExists()
     }
+
+    /** Verifies that an indeterminate circular progress indicator renders. */
+    @Test
+    fun projection_IndeterminateCircular_Renders() {
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                ProgressIndicatorProjector(
+                    interactor = ProgressIndicatorInteractor(progress = null),
+                    presenter = CircularIndicatorPresenter.Default
+                ).Projection(Modifier.testTag("indicator"))
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        rule.onNodeWithTag("indicator").assertExists()
+    }
+
+    /** Verifies that an indeterminate linear progress indicator renders. */
+    @Test
+    fun projection_IndeterminateLinear_Renders() {
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                ProgressIndicatorProjector(
+                    interactor = ProgressIndicatorInteractor(progress = null),
+                    presenter = LinearIndicatorPresenter.Default
+                ).Projection(Modifier.testTag("indicator"))
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        rule.onNodeWithTag("indicator").assertExists()
+    }
 }
