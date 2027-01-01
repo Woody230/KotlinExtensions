@@ -49,4 +49,24 @@ class DrawerHeaderProjectorTests {
         rule.onNodeWithText("Header title").assertExists()
         rule.onNodeWithText("Header subtitle").assertExists()
     }
+
+    /** Verifies that a drawer header renders with the default presenter. */
+    @Test
+    fun projection_WithDefaultPresenter_RendersDescription() {
+        // Arrange
+        val interactor = DrawerHeaderInteractor(
+            description = DescriptionInteractor(title = "Header title", subtitle = null)
+        )
+
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                DrawerHeaderProjector(interactor).Projection()
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        rule.onNodeWithText("Header title").assertExists()
+    }
 }
