@@ -1,3 +1,4 @@
+import com.bselzer.ktx.function.collection.decodeBase64ToString
 import com.bselzer.ktx.function.collection.encodeBase64ToString
 import com.bselzer.ktx.function.collection.toByteArray
 import com.bselzer.ktx.function.objects.decodeBase64ToByteArray
@@ -31,5 +32,16 @@ class Base64Tests
 
         // Assert
         assertContentEquals(byteArrayOf(1, 219.toByte(), 39, 0, 0), output)
+    }
+
+    /** Verifies that encoded byte arrays decode to strings. */
+    @Test
+    fun decodeToString()
+    {
+        // Act
+        val output = "SGVsbG8=".encodeToByteArray().decodeBase64ToString()
+
+        // Assert
+        assertEquals("Hello", output)
     }
 }

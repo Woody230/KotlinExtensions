@@ -25,7 +25,7 @@ fun ProvideLocale(localizer: Localizer = Localizer, content: @Composable () -> U
     val listener: (Locale) -> Unit = remember { { locale = it.toComposeLocale() } }
     DisposableEffect(listener) {
         locale = localizer.locale.toComposeLocale()
-        Localizer.addListener(listener)
+        localizer.addListener(listener)
         onDispose { localizer.removeListener(listener) }
     }
 }

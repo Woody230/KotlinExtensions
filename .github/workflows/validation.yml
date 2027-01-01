@@ -1,0 +1,72 @@
+name: Validation
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate included builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Configure Android SDK location
+        run: echo "sdk.dir=${ANDROID_HOME:-$ANDROID_SDK_ROOT}" > local.properties
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Build and test all included builds
+        run: ./gradlew buildIncludedBuilds --console=plain --stacktrace
+
+      - name: Generate coverage reports
+        run: ./gradlew koverXmlReportIncludedBuilds koverHtmlReportIncludedBuilds --console=plain --stacktrace
+
+      - name: Verify coverage thresholds
+        run: ./gradlew koverVerifyIncludedBuilds --console=plain --stacktrace
+
+      - name: Upload coverage reports
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-reports
+          if-no-files-found: error
+          path: |
+            **/build/reports/kover/**
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          if-no-files-found: ignore
+          path: |
+            **/build/test-results/**
+            **/build/reports/tests/**

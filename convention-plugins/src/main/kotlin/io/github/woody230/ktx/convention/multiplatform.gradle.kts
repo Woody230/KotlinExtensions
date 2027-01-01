@@ -12,6 +12,7 @@ plugins {
     alias(libs.plugins.woody230.gradle.internal.multiplatform.jvm.target)
     alias(libs.plugins.woody230.gradle.internal.multiplatform.test)
     alias(libs.plugins.woody230.gradle.internal.multiplatform.publish)
+    alias(libs.plugins.kover)
 }
 
 multiplatformAndroidLibraryExtension {
@@ -28,5 +29,29 @@ multiplatformPublishExtension {
 multiplatformDependencies {
     commonMain {
         api(libs.kotlin.stdlib)
+    }
+}
+
+kover {
+    reports {
+        filters {
+            excludes {
+                androidGeneratedClasses()
+                classes(
+                    "*.R",
+                    "*.R$*",
+                    "*.BuildConfig",
+                    "*\$DefaultImpls",
+                    "*ComposableSingletons*",
+                    "com.bselzer.ktx.resource.KtxResources*"
+                )
+                packages(
+                    "com.google.accompanist",
+                    "dev.chrisbanes.snapper",
+                    "androidx.constraintlayout",
+                    "com.bselzer.ktx.constraintlayout"
+                )
+            }
+        }
     }
 }

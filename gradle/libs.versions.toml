@@ -5,12 +5,13 @@ kotlin = "2.4.0"
 kotlin-dsl = "6.6.4"
 ktor = "3.5.1"
 ktx-serialization = "1.11.0"
+kover = "0.9.11"
 moko-resources = "0.26.4"
 multiplatform-compose = "1.11.1"
 multiplatform-settings = "1.3.0"
 panuszewski-typesafe-conventions = "0.11.1" # NOTE need to manually update settings.gradle.kts
 woody230-gradle = "2.0.0" # NOTE need to manually update settings.gradle.kts
-woody230-ktx = "9.0.1" # NOTE version of this project
+woody230-ktx = "9.1.0" # NOTE version of this project
 
 [libraries]
 aboutlibraries-core = { group = "com.mikepenz", name = "aboutlibraries-core", version.ref = "aboutlibraries" }
@@ -34,6 +35,8 @@ ktx-serialization-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-seri
 ktx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "ktx-serialization" }
 ktx-serialization-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-serialization", version.ref = "kotlin" }
 ktx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutine" }
+ktx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutine" }
+kover-gradle-plugin = { group = "org.jetbrains.kotlinx.kover", name = "org.jetbrains.kotlinx.kover.gradle.plugin", version.ref = "kover" }
 moko-resources = { group = "dev.icerock.moko", name = "resources", version.ref = "moko-resources" }
 moko-resources-generator = { group = "dev.icerock.moko", name = "resources-generator", version.ref = "moko-resources" }
 napier = { group = "io.github.aakira", name = "napier", version = "2.7.1" }
@@ -63,6 +66,7 @@ settings = ["settings", "settings-coroutines"]
 # TODO can't NOT provide a version and use alias for plugins already in the classpath https://github.com/gradle/gradle/issues/17968
 [plugins]
 ktx-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 moko-resources = { id = "dev.icerock.mobile.multiplatform-resources", version.ref = "moko-resources" }
 woody230-gradle-internal-android-desugar = { id = "io.github.woody230.gradle.internal.android-desugar", version.ref = "woody230-gradle" }
 woody230-gradle-internal-android-library = { id = "io.github.woody230.gradle.internal.android-library", version.ref = "woody230-gradle" }

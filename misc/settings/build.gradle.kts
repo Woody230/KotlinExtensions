@@ -17,4 +17,7 @@ multiplatformDependencies {
         api(libs.settings.coroutines)
         api(projects.valueIdentifier)
     }
+    commonTest {
+        implementation(libs.ktx.coroutines.test)
+    }
 }

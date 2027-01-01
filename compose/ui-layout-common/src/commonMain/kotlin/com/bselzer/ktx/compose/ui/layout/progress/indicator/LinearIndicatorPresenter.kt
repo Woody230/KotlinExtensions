@@ -38,7 +38,7 @@ data class LinearIndicatorPresenter(
         color = MaterialTheme.colors.primary
     ).merge(this).run {
         if (ComposeMerger.color.isDefault(backgroundColor)) {
-            copy(color = color.copy(alpha = ProgressIndicatorDefaults.IndicatorBackgroundOpacity))
+            copy(backgroundColor = color.copy(alpha = ProgressIndicatorDefaults.IndicatorBackgroundOpacity))
         } else {
             this
         }

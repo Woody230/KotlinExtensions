@@ -68,4 +68,5 @@
     <string name="version">Version</string>
     <string name="zoom_in">Zoom In</string>
     <string name="zoom_out">Zoom Out</string>
+    <string name="formatted_message">Hello %1$s</string>
 </resources>

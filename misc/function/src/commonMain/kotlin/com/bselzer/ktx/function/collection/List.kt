@@ -5,9 +5,7 @@ package com.bselzer.ktx.function.collection
  */
 fun <T> MutableList<T>.pushAll(items: Collection<T>)
 {
-    (0..items.size).forEach { i ->
-        add(i, elementAt(i))
-    }
+    addAll(0, items)
 }
 
 /**

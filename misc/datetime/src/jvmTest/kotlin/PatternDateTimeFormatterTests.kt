@@ -4,12 +4,29 @@ import com.bselzer.ktx.intl.Localizer
 import kotlin.time.Instant
 import kotlinx.datetime.toJavaLocalDateTime
 import kotlinx.datetime.toLocalDateTime
+import org.junit.After
+import org.junit.Before
 import java.time.format.DateTimeFormatter
 import java.util.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class PatternDateTimeFormatterTests {
+    private lateinit var defaultTimeZone: TimeZone
+    private lateinit var defaultLocale: Locale
+
+    @Before
+    fun setup() {
+        defaultTimeZone = TimeZone.getDefault()
+        defaultLocale = Locale.getDefault()
+    }
+
+    @After
+    fun tearDown() {
+        TimeZone.setDefault(defaultTimeZone)
+        Locale.setDefault(defaultLocale)
+    }
+
     @Test
     fun instant() {
         val instant = Instant.parse("2022-05-12T11:00:00.000Z")

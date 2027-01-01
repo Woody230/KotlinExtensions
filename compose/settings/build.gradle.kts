@@ -14,4 +14,7 @@ multiplatformDependencies {
         api(libs.woody230.ktx.settings)
         api(projects.uiGraphics)
     }
+    commonTest {
+        implementation(libs.ktx.coroutines.test)
+    }
 }
