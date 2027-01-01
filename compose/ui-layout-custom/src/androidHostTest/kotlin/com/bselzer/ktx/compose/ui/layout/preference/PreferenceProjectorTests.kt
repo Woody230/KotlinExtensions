@@ -42,4 +42,29 @@ class PreferenceProjectorTests {
         rule.onNodeWithContentDescription("Preference image").assertExists()
         rule.onNodeWithText("Ending").assertExists()
     }
+
+    /** Verifies that the preference renders without ending content. */
+    @Test
+    fun projection_WithoutEnding_RendersDescriptionOnly() {
+        // Arrange
+        val interactor = PreferenceInteractor(
+            title = "Title",
+            subtitle = "Subtitle",
+            painter = ColorPainter(Color.Red),
+            contentDescription = "Preference image"
+        )
+
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                PreferenceProjector(interactor).Projection()
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        rule.onNodeWithText("Title").assertExists()
+        rule.onNodeWithText("Subtitle").assertExists()
+        rule.onNodeWithContentDescription("Preference image").assertExists()
+    }
 }
