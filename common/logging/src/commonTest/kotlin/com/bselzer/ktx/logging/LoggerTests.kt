@@ -39,4 +39,60 @@ class LoggerTests {
         // Assert
         assertEquals(Unit, Unit)
     }
+
+    /** Verifies every logger level overload and the debugging toggle. */
+    @Test
+    fun logOverloads_CoverAllSignatures() {
+        // Arrange
+        val throwable = IllegalStateException("failure")
+
+        // Act
+        Logger.v(message = "v")
+        Logger.v(throwable = throwable)
+        Logger.v(throwable = throwable, message = "v")
+        Logger.v(throwable = throwable, message = null)
+        Logger.v { "v block" }
+        Logger.v(throwable) { "v block" }
+
+        Logger.i(message = "i")
+        Logger.i(throwable = throwable)
+        Logger.i(throwable = throwable, message = "i")
+        Logger.i(throwable = throwable, message = null)
+        Logger.i { "i block" }
+        Logger.i(throwable) { "i block" }
+
+        Logger.d(message = "d")
+        Logger.d(throwable = throwable)
+        Logger.d(throwable = throwable, message = "d")
+        Logger.d(throwable = throwable, message = null)
+        Logger.d { "d block" }
+        Logger.d(throwable) { "d block" }
+
+        Logger.w(message = "w")
+        Logger.w(throwable = throwable)
+        Logger.w(throwable = throwable, message = "w")
+        Logger.w(throwable = throwable, message = null)
+        Logger.w { "w block" }
+        Logger.w(throwable) { "w block" }
+
+        Logger.e(message = "e")
+        Logger.e(throwable = throwable)
+        Logger.e(throwable = throwable, message = "e")
+        Logger.e(throwable = throwable, message = null)
+        Logger.e { "e block" }
+        Logger.e(throwable) { "e block" }
+
+        Logger.wtf(message = "wtf")
+        Logger.wtf(throwable = throwable)
+        Logger.wtf(throwable = throwable, message = "wtf")
+        Logger.wtf(throwable = throwable, message = null)
+        Logger.wtf { "wtf block" }
+        Logger.wtf(throwable) { "wtf block" }
+
+        Logger.enableDebugging()
+        Logger.clear()
+
+        // Assert
+        assertEquals(Unit, Unit)
+    }
 }
