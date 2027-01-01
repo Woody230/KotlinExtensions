@@ -7,30 +7,7 @@ val includedBuildDirectories = gradle.includedBuilds.associate { it.name to it.p
 
 val minimumGlobalLineCoverage = 95.0
 val minimumGlobalBranchCoverage = 65.0
-
-// Stable, self-contained utility and serialization modules checked individually for line coverage.
-val minimumModuleLineCoverage = listOf(
-    "common:logging",
-    "misc:aboutlibraries",
-    "misc:comparator",
-    "misc:coroutine",
-    "misc:datetime",
-    "misc:datetime-serialization",
-    "misc:function",
-    "misc:geometry",
-    "misc:geometry-serialization",
-    "misc:intl",
-    "misc:intl-serialization",
-    "misc:ktor-client",
-    "misc:ktor-client-connectivity",
-    "misc:settings",
-    "misc:value-enumeration",
-    "misc:value-identifier",
-    "serialization:core",
-    "serialization:json",
-    "serialization:yaml",
-    "serialization:yaml-json-conversion"
-).associateWith { 95.0 }
+val minimumModuleLineCoverage = 95.0
 
 tasks.register("koverHtmlReportIncludedBuilds") {
     group = "composite"
@@ -86,7 +63,7 @@ tasks.register("koverVerifyIncludedBuilds") {
         var totalBranchCovered = 0L
         var totalBranchMissed = 0L
         val failures = mutableListOf<String>()
-        val checkedModules = mutableSetOf<String>()
+        var checkedModuleCount = 0
 
         includedBuildModuleTasks.forEach { (build, modules) ->
             val buildDirectory = includedBuildDirectories.getValue(build)
@@ -112,11 +89,9 @@ tasks.register("koverVerifyIncludedBuilds") {
                 totalBranchMissed += branch.second
 
                 val linePercentage = percentage(line.first, line.second)
-                minimumModuleLineCoverage[moduleId]?.let { minimum ->
-                    checkedModules += moduleId
-                    if (linePercentage < minimum) {
-                        failures += "$moduleId line coverage ${format(linePercentage)}% is below ${format(minimum)}%"
-                    }
+                checkedModuleCount++
+                if (linePercentage < minimumModuleLineCoverage) {
+                    failures += "$moduleId line coverage ${format(linePercentage)}% is below ${format(minimumModuleLineCoverage)}%"
                 }
             }
         }
@@ -130,11 +105,6 @@ tasks.register("koverVerifyIncludedBuilds") {
             failures += "Global branch coverage ${format(globalBranchPercentage)}% is below ${format(minimumGlobalBranchCoverage)}%"
         }
 
-        val missingModules = minimumModuleLineCoverage.keys - checkedModules
-        if (missingModules.isNotEmpty()) {
-            failures += "Configured per-module coverage checks were not evaluated: ${missingModules.sorted().joinToString()}"
-        }
-
         if (failures.isNotEmpty()) {
             throw GradleException(
                 "Coverage verification failed:\n" + failures.joinToString("\n") { " - $it" }
@@ -143,7 +113,8 @@ tasks.register("koverVerifyIncludedBuilds") {
 
         logger.lifecycle(
             "Coverage verification passed: global lines ${format(globalLinePercentage)}%, " +
-                "branches ${format(globalBranchPercentage)}%, and ${checkedModules.size} per-module line floors."
+                "branches ${format(globalBranchPercentage)}%, and $checkedModuleCount modules at or above " +
+                "${format(minimumModuleLineCoverage)}% line coverage."
         )
     }
 }
