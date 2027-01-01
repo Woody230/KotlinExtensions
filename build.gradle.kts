@@ -53,7 +53,7 @@ tasks.register("koverXmlReportIncludedBuilds") {
 }
 
 tasks.register("koverVerifyIncludedBuilds") {
-    group = "verification"
+    group = "composite"
     description = "Verifies global and selected per-module coverage thresholds from Kover XML reports."
     dependsOn("koverXmlReportIncludedBuilds")
     outputs.upToDateWhen { false }
