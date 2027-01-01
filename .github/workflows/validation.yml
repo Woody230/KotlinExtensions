@@ -48,7 +48,7 @@ jobs:
         run: ./gradlew buildIncludedBuilds --console=plain --stacktrace
 
       - name: Generate coverage reports
-        run: ./gradlew koverXmlReportAll koverHtmlReportAll --console=plain --stacktrace
+        run: ./gradlew koverXmlReportIncludedBuilds koverHtmlReportIncludedBuilds --console=plain --stacktrace
 
       - name: Upload coverage reports
         uses: actions/upload-artifact@v7

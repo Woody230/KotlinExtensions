@@ -53,8 +53,8 @@ Target a single module by prefixing its task path with the included build name (
 Coverage is configured with Kover through the multiplatform convention plugin. Reports are informational only (no verification thresholds). Generate them with:
 
 ```powershell
-./gradlew koverHtmlReportAll          # aggregated HTML reports for all included builds
-./gradlew koverXmlReportAll           # aggregated XML reports for all included builds
+./gradlew koverHtmlReportIncludedBuilds   # HTML reports for all modules in all included builds
+./gradlew koverXmlReportIncludedBuilds    # XML reports for all modules in all included builds
 ./gradlew :misc:function:koverHtmlReport  # single module
 ```
 
