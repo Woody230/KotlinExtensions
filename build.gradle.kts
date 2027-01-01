@@ -5,7 +5,7 @@ val includedBuildModuleTasks = gradle.includedBuilds.associate { included ->
 }
 
 tasks.register("koverHtmlReportIncludedBuilds") {
-    group = "verification"
+    group = "composite"
     description = "Generates HTML coverage reports for all modules in the included builds."
     dependsOn(
         includedBuildModuleTasks.flatMap { (build, modules) ->
@@ -15,7 +15,7 @@ tasks.register("koverHtmlReportIncludedBuilds") {
 }
 
 tasks.register("koverXmlReportIncludedBuilds") {
-    group = "verification"
+    group = "composite"
     description = "Generates XML coverage reports for all modules in the included builds."
     dependsOn(
         includedBuildModuleTasks.flatMap { (build, modules) ->
