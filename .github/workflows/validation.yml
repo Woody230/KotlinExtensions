@@ -50,6 +50,9 @@ jobs:
       - name: Generate coverage reports
         run: ./gradlew koverXmlReportIncludedBuilds koverHtmlReportIncludedBuilds --console=plain --stacktrace
 
+      - name: Verify coverage thresholds
+        run: ./gradlew koverVerifyIncludedBuilds --console=plain --stacktrace
+
       - name: Upload coverage reports
         uses: actions/upload-artifact@v7
         with:
