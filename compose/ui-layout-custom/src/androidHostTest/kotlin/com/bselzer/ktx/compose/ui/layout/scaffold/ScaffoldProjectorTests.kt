@@ -92,4 +92,21 @@ class ScaffoldProjectorTests {
         // Assert
         rule.onNodeWithText("Drawer title").assertExists()
     }
+
+    /** Verifies that the scaffold renders its content with default interactor and presenter. */
+    @Test
+    fun projection_WithDefaults_RendersContent() {
+        // Act
+        rule.setContent {
+            MaterialTheme {
+                ScaffoldProjector().Projection { _ ->
+                    Text("Default body")
+                }
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        rule.onNodeWithText("Default body").assertExists()
+    }
 }
