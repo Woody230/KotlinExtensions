@@ -1,3 +1,7 @@
+plugins {
+    alias(libs.plugins.kover)
+}
+
 buildscript {
     dependencies {
         classpath(libs.moko.resources.generator)
