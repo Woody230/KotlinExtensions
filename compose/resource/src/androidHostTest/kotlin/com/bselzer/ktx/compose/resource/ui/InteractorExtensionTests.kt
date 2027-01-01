@@ -10,9 +10,25 @@ import com.bselzer.ktx.compose.ui.layout.alertdialog.biText
 import com.bselzer.ktx.compose.ui.layout.alertdialog.triText
 import com.bselzer.ktx.compose.ui.layout.alertdialog.uniText
 import com.bselzer.ktx.compose.ui.layout.icon.IconInteractor
+import com.bselzer.ktx.compose.ui.layout.icon.aboutAppIconInteractor
+import com.bselzer.ktx.compose.ui.layout.icon.cachedIconInteractor
+import com.bselzer.ktx.compose.ui.layout.icon.colorPickerIconInteractor
 import com.bselzer.ktx.compose.ui.layout.icon.deleteIconInteractor
+import com.bselzer.ktx.compose.ui.layout.icon.downIconInteractor
+import com.bselzer.ktx.compose.ui.layout.icon.drawerNavigationIconInteractor
+import com.bselzer.ktx.compose.ui.layout.icon.dropdownIconInteractor
 import com.bselzer.ktx.compose.ui.layout.icon.expansionIconInteractor
+import com.bselzer.ktx.compose.ui.layout.icon.languageIconInteractor
+import com.bselzer.ktx.compose.ui.layout.icon.leftIconInteractor
+import com.bselzer.ktx.compose.ui.layout.icon.licenseIconInteractor
+import com.bselzer.ktx.compose.ui.layout.icon.refreshIconInteractor
+import com.bselzer.ktx.compose.ui.layout.icon.rightIconInteractor
+import com.bselzer.ktx.compose.ui.layout.icon.settingsIconInteractor
 import com.bselzer.ktx.compose.ui.layout.icon.triStateCheckboxIconInteractor
+import com.bselzer.ktx.compose.ui.layout.icon.upIconInteractor
+import com.bselzer.ktx.compose.ui.layout.icon.upNavigationIconInteractor
+import com.bselzer.ktx.compose.ui.layout.icon.zoomInMapIconInteractor
+import com.bselzer.ktx.compose.ui.layout.icon.zoomOutMapIconInteractor
 import com.bselzer.ktx.compose.ui.layout.text.TextInteractor
 import com.bselzer.ktx.compose.ui.layout.text.textInteractor
 import com.bselzer.ktx.resource.KtxResources
@@ -116,5 +132,52 @@ class InteractorExtensionTests {
         assertNotNull(on?.painter)
         assertNotNull(off?.painter)
         assertNotNull(indeterminate?.painter)
+    }
+
+    /** Verifies that all icon factories localize their content descriptions. */
+    @Test
+    fun allIconFactories_LocalizeDescriptions() {
+        // Arrange
+        val icons = mutableMapOf<String, IconInteractor>()
+
+        // Act
+        rule.setContent {
+            icons["up"] = upIconInteractor()
+            icons["down"] = downIconInteractor()
+            icons["left"] = leftIconInteractor()
+            icons["right"] = rightIconInteractor()
+            icons["dropdown"] = dropdownIconInteractor()
+            icons["upNavigation"] = upNavigationIconInteractor()
+            icons["drawerNavigation"] = drawerNavigationIconInteractor()
+            icons["refresh"] = refreshIconInteractor()
+            icons["cached"] = cachedIconInteractor()
+            icons["settings"] = settingsIconInteractor()
+            icons["zoomInMap"] = zoomInMapIconInteractor()
+            icons["zoomOutMap"] = zoomOutMapIconInteractor()
+            icons["license"] = licenseIconInteractor()
+            icons["aboutApp"] = aboutAppIconInteractor()
+            icons["language"] = languageIconInteractor()
+            icons["colorPicker"] = colorPickerIconInteractor()
+        }
+        rule.waitForIdle()
+
+        // Assert
+        assertEquals("Up", icons["up"]?.contentDescription)
+        assertEquals("Down", icons["down"]?.contentDescription)
+        assertEquals("Left", icons["left"]?.contentDescription)
+        assertEquals("Right", icons["right"]?.contentDescription)
+        assertEquals("More Options", icons["dropdown"]?.contentDescription)
+        assertEquals("Up", icons["upNavigation"]?.contentDescription)
+        assertEquals("Menu", icons["drawerNavigation"]?.contentDescription)
+        assertEquals("Refresh", icons["refresh"]?.contentDescription)
+        assertEquals("Cache", icons["cached"]?.contentDescription)
+        assertEquals("Settings", icons["settings"]?.contentDescription)
+        assertEquals("Zoom In", icons["zoomInMap"]?.contentDescription)
+        assertEquals("Zoom Out", icons["zoomOutMap"]?.contentDescription)
+        assertEquals("Licenses", icons["license"]?.contentDescription)
+        assertEquals("About the App", icons["aboutApp"]?.contentDescription)
+        assertEquals("Language", icons["language"]?.contentDescription)
+        assertEquals("Color", icons["colorPicker"]?.contentDescription)
+        icons.values.forEach { icon -> assertNotNull(icon.painter) }
     }
 }
