@@ -15,6 +15,7 @@ import org.junit.runner.RunWith
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 
 @RunWith(AndroidJUnit4::class)
 class SnackbarHostProjectorTests {
@@ -55,6 +56,42 @@ class SnackbarHostProjectorTests {
 
         // Assert
         assertEquals(SnackbarResult.ActionPerformed, result.get())
+    }
+
+    /** Verifies that the snackbar host interactor provides its state locally. */
+    @Test
+    fun rememberState_ProvidesInteractorState() {
+        // Arrange
+        val hostState = SnackbarHostState()
+        val interactor = SnackbarHostInteractor(state = hostState)
+        var observed: SnackbarHostState? = null
+
+        // Act
+        rule.setContent {
+            interactor.rememberState {
+                observed = LocalSnackbarHostState.current
+            }
+        }
+        rule.waitForIdle()
+
+        // Assert
+        assertEquals(hostState, observed)
+    }
+
+    /** Verifies that the snackbar host local defaults to a state. */
+    @Test
+    fun localSnackbarHostState_HasDefault() {
+        // Arrange
+        var observed: SnackbarHostState? = null
+
+        // Act
+        rule.setContent {
+            observed = LocalSnackbarHostState.current
+        }
+        rule.waitForIdle()
+
+        // Assert
+        assertNotNull(observed)
     }
 
     private companion object {
