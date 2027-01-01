@@ -41,6 +41,7 @@ kover {
                     "*.R",
                     "*.R$*",
                     "*.BuildConfig",
+                    "*\$DefaultImpls",
                     "com.bselzer.ktx.resource.KtxResources*"
                 )
                 packages(
