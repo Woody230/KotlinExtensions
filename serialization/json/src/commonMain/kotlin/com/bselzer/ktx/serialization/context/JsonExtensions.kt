@@ -1,6 +1,7 @@
 package com.bselzer.ktx.serialization.context
 
 import com.bselzer.ktx.serialization.context.JsonContext.Default.decode
+import com.bselzer.ktx.serialization.context.JsonContext.Default.decodeOrNull
 import com.bselzer.ktx.serialization.context.JsonContext.Default.decodeValues
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -28,7 +29,7 @@ fun JsonElement.toArrayOrNull(): JsonArray? = if (this is JsonArray) this else n
 fun JsonPrimitive.toNumberOrNull(): Number? = content.toLongOrNull() ?: content.toDoubleOrNull()
 
 inline fun <reified T> JsonObject.getEnum(key: String): T = getContent(key).decode()
-inline fun <reified T> JsonObject.getEnumOrNull(key: String): T? = getContentOrNull(key)?.decode<T>()
+inline fun <reified T> JsonObject.getEnumOrNull(key: String): T? = getContentOrNull(key)?.decodeOrNull<T>()
 fun JsonObject.getContentOrNull(key: String): String? = get(key)?.toContentOrNull()
 fun JsonObject.getIntOrNull(key: String): Int? = get(key)?.toIntOrNull()
 fun JsonObject.getLongOrNull(key: String): Long? = get(key)?.toLongOrNull()
@@ -45,7 +46,7 @@ fun JsonObject.getFloat(key: String): Float = getValue(key).toFloat()
 fun JsonObject.getDouble(key: String): Double = getValue(key).toDouble()
 fun JsonObject.getBoolean(key: String): Boolean = getValue(key).toBoolean()
 
-inline fun <reified T> JsonElement.toEnumOrNull(): T? = toContentOrNull()?.decode<T>()
+inline fun <reified T> JsonElement.toEnumOrNull(): T? = toContentOrNull()?.decodeOrNull<T>()
 fun JsonElement.toContentOrNull(): String? = toPrimitiveOrNull()?.contentOrNull
 fun JsonElement.toIntOrNull(): Int? = toPrimitiveOrNull()?.intOrNull
 fun JsonElement.toLongOrNull(): Long? = toPrimitiveOrNull()?.longOrNull
