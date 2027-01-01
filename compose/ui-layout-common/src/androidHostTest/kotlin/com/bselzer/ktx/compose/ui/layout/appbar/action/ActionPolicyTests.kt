@@ -42,4 +42,34 @@ class ActionPolicyTests {
         // Assert
         assertEquals(2, maxActions)
     }
+
+    /** Verifies that the number of actions is four on a medium screen. */
+    @Test
+    @Config(qualifiers = "w550dp-h800dp")
+    fun maxActions_WithMediumScreen_ReturnsFour() {
+        // Arrange
+        var maxActions = 0
+
+        // Act
+        rule.setContent { maxActions = AdjustableActionPolicy().maxActions }
+        rule.waitForIdle()
+
+        // Assert
+        assertEquals(4, maxActions)
+    }
+
+    /** Verifies that the number of actions is three on a compact screen. */
+    @Test
+    @Config(qualifiers = "w400dp-h800dp")
+    fun maxActions_WithCompactScreen_ReturnsThree() {
+        // Arrange
+        var maxActions = 0
+
+        // Act
+        rule.setContent { maxActions = AdjustableActionPolicy().maxActions }
+        rule.waitForIdle()
+
+        // Assert
+        assertEquals(3, maxActions)
+    }
 }
