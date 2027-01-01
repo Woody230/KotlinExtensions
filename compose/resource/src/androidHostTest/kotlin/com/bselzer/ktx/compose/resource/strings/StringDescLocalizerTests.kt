@@ -108,6 +108,32 @@ class StringDescLocalizerTests {
         assertEquals("Red items", other)
     }
 
+    /** Verifies that formatted string descriptions localize plain arguments. */
+    @Test
+    fun formattedStringDescs_LocalizePlainArguments() {
+        // Arrange
+        var resource: String? = null
+        var plural: String? = null
+
+        // Act
+        rule.setContent {
+            resource = ResourceFormattedStringDesc(
+                KtxResources.strings.formatted_message,
+                listOf("World")
+            ).toLocalizedString()
+            plural = PluralFormattedStringDesc(
+                KtxResources.plurals.labeled_item_count,
+                2,
+                listOf(42)
+            ).toLocalizedString()
+        }
+        rule.waitForIdle()
+
+        // Assert
+        assertEquals("Hello World", resource)
+        assertEquals("42 items", plural)
+    }
+
     /** Verifies that an unsupported string description throws a not implemented error. */
     @Test
     fun unsupportedStringDesc_ThrowsNotImplementedError() {
