@@ -1,5 +1,6 @@
 package com.bselzer.ktx.compose.ui
 
+import android.widget.Toast
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -24,6 +25,7 @@ class ShowAlertTests {
 
         // Assert
         assertEquals("Message", ShadowToast.getTextOfLatestToast())
+        assertEquals(Toast.LENGTH_LONG, ShadowToast.getLatestToast().duration)
     }
 
     /** Verifies that an informational alert has short duration. */
@@ -36,6 +38,32 @@ class ShowAlertTests {
         rule.waitForIdle()
 
         // Assert
-        assertEquals(android.widget.Toast.LENGTH_SHORT, ShadowToast.getLatestToast().duration)
+        assertEquals(Toast.LENGTH_SHORT, ShadowToast.getLatestToast().duration)
+    }
+
+    /** Verifies that a default alert has short duration. */
+    @Test
+    fun showAlert_DefaultDuration() {
+        // Act
+        rule.setContent {
+            ShowAlert(title = "Title", message = "Message")
+        }
+        rule.waitForIdle()
+
+        // Assert
+        assertEquals(Toast.LENGTH_SHORT, ShadowToast.getLatestToast().duration)
+    }
+
+    /** Verifies that a warning alert has short duration. */
+    @Test
+    fun showAlert_WarningDuration() {
+        // Act
+        rule.setContent {
+            ShowAlert(title = "Title", message = "Message", type = AlertType.WARNING)
+        }
+        rule.waitForIdle()
+
+        // Assert
+        assertEquals(Toast.LENGTH_SHORT, ShadowToast.getLatestToast().duration)
     }
 }
