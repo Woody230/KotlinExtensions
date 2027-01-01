@@ -42,6 +42,7 @@ kover {
                     "*.R$*",
                     "*.BuildConfig",
                     "*\$DefaultImpls",
+                    "*ComposableSingletons*",
                     "com.bselzer.ktx.resource.KtxResources*"
                 )
                 packages(
